@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Uvaisi Hub - Indian Music Distribution</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#E8C97A;--gold2:#C9A227;--bg:#0A0A0B;--card:#141416;--line:#26262A;--mut:#9A9AA3}
+body{background:var(--bg);color:#fff;font-family:'Plus Jakarta Sans',sans-serif}
+.wrap{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;position:sticky;top:0;background:rgba(10,10,11,.92);backdrop-filter:blur(10px);z-index:20;border-bottom:1px solid var(--line)}
+.logo{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;letter-spacing:.5px}
+.logo span{color:var(--gold)}
+.badge{font-size:10px;letter-spacing:1.5px;background:var(--gold);color:#000;padding:6px 10px;border-radius:20px;font-weight:800}
+.hero{padding:28px 18px 18px;text-align:center;background:radial-gradient(400px 200px at 50% 0%, #2A2105, transparent)}
+.hero small{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:700}
+.hero h1{font-family:'Playfair Display',serif;font-size:42px;line-height:1.05;margin:12px 0}
+.hero h1 i{color:var(--gold);font-style:normal}
+.hero p{color:var(--mut);font-size:14px;line-height:1.6}
+.eq{display:flex;gap:4px;justify-content:center;align-items:flex-end;height:48px;margin:20px 0 6px}
+.eq span{width:7px;background:linear-gradient(to top,var(--gold2),var(--gold));border-radius:10px;animation:eq 0.9s ease-in-out infinite}
+.eq span:nth-child(2){animation-delay:.1s}.eq span:nth-child(3){animation-delay:.2s}.eq span:nth-child(4){animation-delay:.3s}.eq span:nth-child(5){animation-delay:.1s}.eq span:nth-child(6){animation-delay:.25s}.eq span:nth-child(7){animation-delay:.05s}
+@keyframes eq{0%,100%{height:12px}50%{height:44px}}
+.btn{width:100%;padding:16px;border:none;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer}
+.btn-gold{background:linear-gradient(90deg,var(--gold2),var(--gold));color:#000}
+.btn-line{background:transparent;color:#fff;border:1px solid var(--line);margin-top:10px}
+.marquee{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-top:18px;background:#0F0F11}
+.marquee div{display:inline-block;animation:mq 22s linear infinite;font-size:13px;font-weight:700;letter-spacing:1px;color:#D8D8DE}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sec{padding:22px 18px}
+.sec h2{font-family:'Playfair Display',serif;font-size:28px;line-height:1.15}
+.sec h2 span{color:var(--gold)}
+.sec>p{color:var(--mut);font-size:13px;margin-top:8px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card b{font-size:15px;display:block}.card p{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}.card i{font-style:normal;font-size:22px}
+.price{display:grid;gap:12px;margin-top:16px}
+.plan{background:#1A170B;border:1px solid var(--gold);box-shadow:0 0 0 1px var(--gold);border-radius:18px;padding:18px;position:relative}
+.plan .tag{position:absolute;top:-10px;right:14px;background:var(--gold);color:#000;font-size:10px;font-weight:800;padding:4px 8px;border-radius:20px}
+.plan h3{font-size:18px}.plan .pr{font-family:'Playfair Display',serif;font-size:36px;margin:8px 0}.plan .pr small{font-size:13px;color:var(--mut);font-family:'Plus Jakarta Sans',sans-serif}
+.plan ul{list-style:none;font-size:13px;color:#D8D8DE;line-height:1.9}
+.check{background:#121210;border:1px solid #2A250A;border-radius:16px;padding:16px;margin-top:16px}
+.check p{font-size:13px;line-height:1.9;color:#E8E8E8}
+.form{background:#fff;color:#111;border-radius:22px;padding:20px;margin-top:6px}
+.form h2{font-family:'Playfair Display',serif;font-size:26px;color:#111}
+.order{background:#FFF6D8;border:1px dashed var(--gold2);border-radius:12px;padding:12px;text-align:center;margin:14px 0;font-weight:800;letter-spacing:1px}
+.order span{color:var(--gold2)}
+label{font-size:11px;letter-spacing:1px;font-weight:700;color:#666;text-transform:uppercase;display:block;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid #E5E5E5;border-radius:12px;font-size:14px;outline:none;font-family:inherit;background:#FBFBFB}
+input:focus,select:focus{border-color:var(--gold2);background:#fff}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.promo-box{display:flex;gap:8px;margin-top:6px}
+.promo-box input{text-transform:uppercase;font-weight:700}
+.promo-btn{background:#111;color:var(--gold);border:none;padding:0 18px;border-radius:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.promo-msg{font-size:12px;font-weight:700;margin-top:6px;display:none}
+.free-badge{background:#E8F8EE;border:1px solid #22C55E;color:#15803D;border-radius:14px;padding:14px;text-align:center;margin-top:14px;font-weight:800;font-size:13px;display:none}
+.upi{background:#0A0A0B;color:#fff;border-radius:16px;padding:16px;margin-top:16px;text-align:center}
+.upi small{color:var(--gold);letter-spacing:2px;font-size:10px;font-weight:700}
+.upi b{font-size:18px;display:block;margin:8px 0;word-break:break-all}
+.copy{background:var(--gold);border:none;padding:10px 16px;border-radius:20px;font-weight:800;cursor:pointer}
+.upload{border:2px dashed #D8D8DE;border-radius:14px;padding:14px;text-align:center;margin-top:6px;background:#FBFBFB}
+.upload img{max-width:100%;border-radius:10px;margin-top:10px;display:none}
+audio{width:100%;margin-top:10px;display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:12px;line-height:1.5;color:#444}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--gold2)}
+.note{font-size:11px;color:#888;text-align:center;margin-top:12px;line-height:1.5}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modalBox{background:#fff;color:#111;width:100%;max-width:380px;border-radius:20px;padding:22px;text-align:center}
+.bar{height:10px;background:#eee;border-radius:20px;overflow:hidden;margin:14px 0}
+.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:.4s}
+.step{font-size:13px;text-align:left;line-height:2;color:#444}
+.step b{color:#111}
+.footer{text-align:center;padding:20px;color:#666;font-size:11px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="logo">Uvaisi <span>Hub</span></div><div class="badge">INDIA • 150+ STORES</div></div>
+
+<!-- HERO -->
+<div class="hero">
+<small>INDIAN MUSIC DISTRIBUTION</small>
+<h1>Apna Gaana.<br><i>Poori Duniya.</i></h1>
+<p>Spotify se lekar JioTunes tak. Ek upload, 150+ platforms par apna gaana live karein.</p>
+<div class="eq"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<p style="font-size:11px;letter-spacing:2px;color:#E8C97A">● NOW PLAYING - UVAISI HUB OFFICIAL</p>
+<button class="btn btn-gold" onclick="document.getElementById('releaseForm').scrollIntoView({behavior:'smooth'})">Distribute Now - Sirf ₹49 →</button>
+<button class="btn btn-line" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Plan Dekhe</button>
+</div>
+
+<div class="marquee"><div>SPOTIFY • APPLE MUSIC • INSTAGRAM REELS • YOUTUBE MUSIC • JIOSAAVN • WYNK • GAANA • AMAZON MUSIC • HUNGAMA • JIOTUNES • AIRTEL HELLOTUNES • VI • BSNL •&nbsp;&nbsp; SPOTIFY • APPLE MUSIC • INSTAGRAM REELS • YOUTUBE MUSIC • JIOSAAVN • WYNK • GAANA • AMAZON MUSIC • HUNGAMA • JIOTUNES • AIRTEL HELLOTUNES • VI • BSNL •&nbsp;&nbsp;</div></div>
+
+<!-- FEATURES -->
+<div class="sec"><h2>Right Music <span>Ecosystem</span></h2><p>Sirf upload nahi, pura artist career setup.</p>
+<div class="grid">
+<div class="card"><i>🌍</i><b>150+ Stores</b><p>Spotify, Apple, JioSaavn, Gaana sab ek saath.</p></div>
+<div class="card"><i>📞</i><b>Caller Tunes</b><p>JioTunes, Airtel Hellotunes, Vi, BSNL CRBT.</p></div>
+<div class="card"><i>🛡️</i><b>YouTube Content ID</b><p>Original audio protection aur Content ID setup.</p></div>
+<div class="card"><i>✅</i><b>Official Artist Channel</b><p>YouTube pe verified OAC + Spotify for Artists.</p></div>
+<div class="card"><i>🎧</i><b>Original Quality</b><p>WAV aur 320kbps MP3 lossless distribution.</p></div>
+<div class="card"><i>⚡</i><b>Fast Approval</b><p>24-72 hrs me review, 7 din me live.</p></div>
+</div>
+
+<!-- SINGLE PLAN PRICING -->
+<div id="pricing" style="margin-top:26px"><h2 style="font-family:'Playfair Display',serif;font-size:26px">Simple <span style="color:var(--gold)">Pricing</span></h2></div>
+<div class="price">
+<div class="plan">
+  <div class="tag">ALL-IN-ONE PLAN</div>
+  <h3>🎵 Music Distribution</h3>
+  <div class="pr">₹49 <small>/ Per Release</small></div>
+  <ul>
+    <li>✓ 150+ Indian & Global Stores</li>
+    <li>✓ Instagram Reels & YouTube Music</li>
+    <li>✓ JioTunes, Airtel, Vi & BSNL Caller Tunes</li>
+    <li>✓ Spotify for Artists & YouTube Content ID</li>
+    <li>✓ 7 Days me Live</li>
+  </ul>
+  <button class="btn btn-gold" style="margin-top:14px" onclick="document.getElementById('releaseForm').scrollIntoView({behavior:'smooth'})">Abhi Release Submit Karein →</button>
+</div>
+</div>
+
+<!-- SPEC GUIDE -->
+<div class="check"><b style="font-size:16px">🛡️ Zero-Rejection Spec Guide</b><p>✅ Audio: WAV ya 320kbps MP3 hi bheje (Max 45MB)<br>✅ Cover: Exact 3000 x 3000 px, JPG / PNG<br>✅ Cover pe Logo / Watermark / Social Handle NAHI<br>✅ Song Title aur Cover Title same hona chahiye<br>✅ Release Date aaj se kam se kam 7 din aage rakhe</p></div>
+</div>
+
+<!-- FORM -->
+<div class="sec" id="releaseForm">
+<form class="form" id="mainForm" onsubmit="submitOrder(event)">
+<h2>Release Submission Form</h2><p style="font-size:12px;color:#666;margin-top:6px">Form bhariye, payment kariye, hum 24 hrs me contact karenge.</p>
+<div class="order">ORDER ID: <span id="orderId">UH-0000</span><br><small style="font-weight:400;color:#666;letter-spacing:0">Is ID ko payment note me likhe</small></div>
+
+<label>Selected Plan</label>
+<input id="fPlan" value="Per Release - ₹49" readonly style="background:#FFF6D8;font-weight:700">
+
+<label>📱 Customer WhatsApp Number *</label>
+<input type="tel" id="fPhone" placeholder="Apna 10 digit WhatsApp number dalein" required>
+
+<label>📧 Email (Optional)</label>
+<input type="email" id="fEmail" placeholder="artist@gmail.com">
+
+<label>Release Type *</label><select id="fType"><option>Single</option><option>EP</option><option>Album</option></select>
+<label>Song Title *</label><input id="fTitle" placeholder="e.g. Mere Murshid" required>
+<div class="row"><div><label>Primary Artist *</label><input id="fArtist" placeholder="Artist Name" required></div><div><label>Featuring Artist</label><input id="fFeat" placeholder="Optional"></div></div>
+<div class="row"><div><label>Lyricist</label><input id="fLyricist" placeholder="Naam"></div><div><label>Composer</label><input id="fComposer" placeholder="Naam"></div></div>
+<div class="row"><div><label>Producer</label><input id="fProducer" placeholder="Naam"></div><div><label>Record Label</label><input id="fLabel" value="Uvaisi Hub" required></div></div>
+<div class="row"><div><label>Language *</label><select id="fLang"><option>Hindi</option><option>Urdu</option><option>Hindi / Urdu</option><option>Punjabi</option><option>English</option><option>Bhojpuri</option><option>Other</option></select></div><div><label>Genre *</label><select id="fGenre"><option>Naat / Nasheed</option><option>Qawwali</option><option>Devotional</option><option>Hip-Hop</option><option>Pop</option><option>Lo-Fi</option><option>Other</option></select></div></div>
+<div class="row"><div><label>Explicit? *</label><select id="fExplicit"><option>No - Clean</option><option>Yes - Explicit</option></select></div><div><label>Release Date *</label><input type="date" id="fDate" required></div></div>
+<div class="row"><div><label>YouTube Content ID</label><select id="fCID"><option>Yes</option><option>No</option></select></div><div><label>Caller Tune Start MM:SS</label><input id="fCRBT" placeholder="00:30" value="00:30"></div></div>
+
+<label>🎵 Audio File - WAV / MP3 (Max 45MB) *</label>
+<div class="upload"><input type="file" id="fAudio" accept=".wav,.mp3,audio/*" required onchange="previewAudio(this)"><audio id="audioPlayer" controls></audio><p id="audioInfo" style="font-size:11px;color:#666;margin-top:6px"></p></div>
+
+<label>🖼️ Cover Art - 3000x3000 *</label>
+<div class="upload"><input type="file" id="fCover" accept="image/*" required onchange="checkCover(this)"><img id="coverPreview"><p id="coverInfo" style="font-size:11px;font-weight:700;margin-top:6px"></p></div>
+
+<!-- PROMO CODE -->
+<label>🎟️ Promo Code (Optional)</label>
+<div class="promo-box">
+  <input type="text" id="fPromo" placeholder="Code hai to yahan dalein">
+  <button type="button" class="promo-btn" onclick="applyPromo()">Apply</button>
+</div>
+<p id="promoMsg" class="promo-msg"></p>
+<div id="freeBadge" class="free-badge">🎉 Promo Code Applied! ₹49 Gayab — Ye Release Bilkul FREE Hai!</div>
+
+<!-- PAYMENT SECTION (Hides when Promo Code applied) -->
+<div id="paymentSection">
+  <div class="upi"><small>UPI PAYMENT - ₹49 PER RELEASE</small><b id="upiId">8738992248@upi</b><button type="button" class="copy" onclick="copyUPI()">📋 Copy UPI ID</button><p style="font-size:11px;color:#AAA;margin-top:10px">₹49 pay karke screenshot upload kare</p></div>
+
+  <label>Payment Screenshot *</label>
+  <div class="upload"><input type="file" id="fPay" accept="image/*" required><p style="font-size:11px;color:#666;margin-top:6px">Payment ka screenshot yahan lagaye</p></div>
+  <label>UTR / Transaction ID *</label><input type="text" id="fUTR" placeholder="e.g. 423456789012" required>
+</div>
+
+<div class="chk"><input type="checkbox" id="fAgree" required><span>Mai confirm karta hu ye gaana mera original hai ya mere paas uske saare rights hai. Copyright wala content bhejne par release reject ho sakta hai aur payment refund nahi hoga. Mai Uvaisi Hub ki terms se sehmat hu.</span></div>
+
+<button type="submit" class="btn btn-gold" style="margin-top:18px">🚀 Submit Release → Telegram Pe Bheje</button>
+<button type="button" class="btn" style="background:#25D366;color:#fff;margin-top:10px" onclick="sendWhatsApp()">💬 WhatsApp Se Bheje (Fallback)</button>
+<p class="note">Submit dabate hi saara data + original quality files Telegram Bot ko jayenge. Agar Telegram fail ho to WhatsApp button dabaye.</p>
+</form>
+</div>
+<div class="footer">UVAISI HUB • MADE IN INDIA • 150+ STORES</div>
+</div>
+
+<!-- PROGRESS MODAL -->
+<div class="modal" id="modal"><div class="modalBox"><h3 style="font-family:'Playfair Display',serif;font-size:22px">Sending Your Release...</h3><div class="bar"><i id="progressBar"></i></div><div class="step" id="stepText">Step 1: Details taiyar ho rahi hai...</div><p id="modalMsg" style="font-size:12px;color:#666;margin-top:10px"></p><button class="btn" style="background:#111;color:#fff;display:none;margin-top:14px" id="closeBtn" onclick="document.getElementById('modal').style.display='none'">Band Kare</button><button class="btn" style="background:#25D366;color:#fff;display:none;margin-top:8px" id="waBtn" onclick="sendWhatsApp()">WhatsApp Se Bheje</button></div></div>
+
+<script>
+// ============ CONFIG ============
+const CONFIG = {
+  BOT_TOKEN: "9286076819:AAH3zgz54VkN09jJuWr08Dm3nICKk9Lj558",
+  CHAT_ID: "6483307404",
+  WHATSAPP: "918738992248",
+  UPI_ID: "8738992248@upi",
+  PROMO_CODE: "UVAISI49"
+};
+// ================================
+
+let isPromoApplied = false;
+const orderId = "UH-" + Math.floor(1000 + Math.random()*9000);
+document.getElementById('orderId').innerText = orderId;
+const dateInput = document.getElementById('fDate');
+const minDate = new Date(); minDate.setDate(minDate.getDate()+7);
+dateInput.min = minDate.toISOString().split('T')[0];
+dateInput.value = minDate.toISOString().split('T')[0];
+
+function applyPromo(){
+  const code = document.getElementById('fPromo').value.trim().toUpperCase();
+  const msg = document.getElementById('promoMsg');
+  const paySec = document.getElementById('paymentSection');
+  const freeBadge = document.getElementById('freeBadge');
+  const fPay = document.getElementById('fPay');
+  const fUTR = document.getElementById('fUTR');
+  const fPlan = document.getElementById('fPlan');
+
+  msg.style.display = 'block';
+  if(code === CONFIG.PROMO_CODE.toUpperCase()){
+    isPromoApplied = true;
+    msg.style.color = 'green';
+    msg.innerText = '✅ Code Apply Ho Gaya! Payment ki zaroorat nahi hai.';
+    paySec.style.display = 'none';
+    freeBadge.style.display = 'block';
+    fPay.required = false;
+    fUTR.required = false;
+    fPlan.value = 'Per Release - FREE (' + CONFIG.PROMO_CODE + ')';
+  } else {
+    isPromoApplied = false;
+    msg.style.color = 'red';
+    msg.innerText = '❌ Galat Promo Code! Sahi code daalein.';
+    paySec.style.display = 'block';
+    freeBadge.style.display = 'none';
+    fPay.required = true;
+    fUTR.required = true;
+    fPlan.value = 'Per Release - ₹49';
+  }
+}
+
+function copyUPI(){
+  navigator.clipboard.writeText(CONFIG.UPI_ID).then(()=>alert('UPI ID Copy Ho Gayi: '+CONFIG.UPI_ID));
+}
+
+function previewAudio(input){
+  const file = input.files[0]; if(!file) return;
+  const mb = (file.size/1024/1024).toFixed(2);
+  const player = document.getElementById('audioPlayer');
+  player.src = URL.createObjectURL(file); player.style.display='block';
+  const info = document.getElementById('audioInfo');
+  if(file.size > 48 * 1024 * 1024){
+    info.innerText = `⚠️ ${file.name} (${mb} MB) — File 48MB se badi hai! MP3 (320kbps) use karein ya WhatsApp Document se bhejein.`;
+    info.style.color = 'red';
+  } else {
+    info.innerText = `✅ ${file.name} • ${mb} MB`;
+    info.style.color = 'green';
+  }
+}
+
+function checkCover(input){
+  const file = input.files[0]; if(!file) return;
+  const img = document.getElementById('coverPreview'); const url = URL.createObjectURL(file);
+  img.src = url; img.style.display='block';
+  const tmp = new Image(); tmp.onload = ()=>{
+    const ok = tmp.width===3000 && tmp.height===3000;
+    document.getElementById('coverInfo').innerText = tmp.width+' x '+tmp.height+' px ' + (ok ? '✅ PERFECT - 3000x3000' : '⚠️ 3000x3000 hona chahiye, warna reject ho sakta hai');
+    document.getElementById('coverInfo').style.color = ok ? 'green' : 'red';
+  }; tmp.src = url;
+}
+
+function getData(){
+  return {
+    order: orderId,
+    plan: document.getElementById('fPlan').value,
+    phone: document.getElementById('fPhone').value,
+    email: document.getElementById('fEmail').value,
+    type: document.getElementById('fType').value,
+    title: document.getElementById('fTitle').value,
+    artist: document.getElementById('fArtist').value,
+    feat: document.getElementById('fFeat').value,
+    lyricist: document.getElementById('fLyricist').value,
+    composer: document.getElementById('fComposer').value,
+    producer: document.getElementById('fProducer').value,
+    label: document.getElementById('fLabel').value,
+    lang: document.getElementById('fLang').value,
+    genre: document.getElementById('fGenre').value,
+    explicit: document.getElementById('fExplicit').value,
+    date: document.getElementById('fDate').value,
+    cid: document.getElementById('fCID').value,
+    crbt: document.getElementById('fCRBT').value,
+    utr: isPromoApplied ? `FREE (Promo: ${CONFIG.PROMO_CODE})` : document.getElementById('fUTR').value
+  };
+}
+
+function sendWhatsApp(){
+  const d = getData();
+  const rawMsg = `*NEW RELEASE - UVAISI HUB*
+
+Order ID: ${d.order}
+Plan: ${d.plan}
+Customer WhatsApp: ${d.phone || 'N/A'}
+Email: ${d.email || 'N/A'}
+Type: ${d.type}
+Song: ${d.title}
+Artist: ${d.artist}
+Featuring: ${d.feat || 'N/A'}
+Lyricist: ${d.lyricist || 'N/A'}
+Composer: ${d.composer || 'N/A'}
+Producer: ${d.producer || 'N/A'}
+Label: ${d.label}
+Language: ${d.lang}
+Genre: ${d.genre}
+Explicit: ${d.explicit}
+Release Date: ${d.date}
+Content ID: ${d.cid}
+CRBT Start: ${d.crbt}
+Payment/UTR: ${d.utr}
+
+Audio + Cover maine form me select kiye hai, yahan Document me bhej raha hu.`;
+  window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(rawMsg)}`,'_blank');
+}
+
+async function sendFileToTelegram(file, caption, asDocument = true){
+  if(file.size > 48 * 1024 * 1024){
+    throw new Error('File 48MB se badi hai');
+  }
+  const fd = new FormData();
+  fd.append('chat_id', CONFIG.CHAT_ID);
+  fd.append('caption', caption);
+  const method = asDocument ? 'sendDocument' : 'sendPhoto';
+  fd.append(asDocument ? 'document' : 'photo', file);
+  const res = await fetch(`https://api.telegram.org/bot${CONFIG.BOT_TOKEN}/${method}`, {method:'POST', body:fd});
+  const data = await res.json();
+  if(!res.ok || !data.ok) throw new Error(data.description || 'File upload failed');
+  return data;
+}
+
+async function submitOrder(e){
+  e.preventDefault();
+  if(!document.getElementById('fAgree').checked){ alert('Copyright Agreement tick kare'); return; }
+  const d = getData();
+  const modal = document.getElementById('modal');
+  const bar = document.getElementById('progressBar');
+  const step = document.getElementById('stepText');
+  const msgEl = document.getElementById('modalMsg');
+  const closeBtn = document.getElementById('closeBtn');
+  const waBtn = document.getElementById('waBtn');
+
+  modal.style.display='flex';
+  msgEl.innerText = '';
+  closeBtn.style.display = 'none';
+  waBtn.style.display = 'none';
+
+  const update = (pct, txt)=>{ bar.style.width=pct+'%'; step.innerHTML=txt; };
+
+  try{
+    update(20,'<b>Step 1:</b> Details Telegram ko bheji ja rahi hai...');
+    const text = `🎵 NEW RELEASE - UVAISI HUB\n\nOrder ID: ${d.order}\nPlan: ${d.plan}\nCustomer WhatsApp: ${d.phone}\nEmail: ${d.email || 'N/A'}\nType: ${d.type}\nSong: ${d.title}\nArtist: ${d.artist}\nFeaturing: ${d.feat || 'N/A'}\nLyricist: ${d.lyricist || 'N/A'}\nComposer: ${d.composer || 'N/A'}\nProducer: ${d.producer || 'N/A'}\nLabel: ${d.label}\nLanguage: ${d.lang}\nGenre: ${d.genre}\nExplicit: ${d.explicit}\nRelease Date: ${d.date}\nContent ID: ${d.cid}\nCRBT Start: ${d.crbt}\nPayment/UTR: ${d.utr}`;
+
+    const r1 = await fetch(`https://api.telegram.org/bot${CONFIG.BOT_TOKEN}/sendMessage`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({chat_id:CONFIG.CHAT_ID, text})
+    });
+    const d1 = await r1.json();
+    if(!r1.ok || !d1.ok) throw new Error(d1.description || 'Telegram Message Failed');
+
+    update(50,'<b>Step 2:</b> Audio file upload ho rahi hai...');
+    const audioFile = document.getElementById('fAudio').files[0];
+    if(audioFile) await sendFileToTelegram(audioFile, `🎵 AUDIO - ${d.order} - ${d.title}`, true);
+
+    update(80,'<b>Step 3:</b> Original 3000x3000 Cover Art upload ho rahi hai...');
+    const coverFile = document.getElementById('fCover').files[0];
+    if(coverFile) await sendFileToTelegram(coverFile, `🖼️ COVER (Original) - ${d.order} - ${d.title}`, true);
+
+    if(!isPromoApplied){
+      update(92,'<b>Step 4:</b> Payment Screenshot bheja ja raha hai...');
+      const payFile = document.getElementById('fPay').files[0];
+      if(payFile) await sendFileToTelegram(payFile, `💰 PAYMENT - ${d.order} - UTR: ${d.utr}`, false);
+    }
+
+    update(100,'<b>✅ Ho Gaya!</b> Release Successfully Submit Ho Gayi!');
+    msgEl.innerText = 'Order ID '+d.order+' - Hum 24 hrs me aapke WhatsApp ('+d.phone+') par contact karenge.';
+    closeBtn.style.display='block';
+  }catch(err){
+    update(100,'<b>❌ Upload Fail Ho Gaya</b>');
+    msgEl.innerText = 'Reason: ' + (err.message || 'Network Issue') + '. Ghabraye nahi, neeche WhatsApp button dabaye, saara data WhatsApp pe chala jayega.';
+    waBtn.style.display='block';
+    closeBtn.style.display='block';
+  }
+}
+</script>
+</body>
+</html>
