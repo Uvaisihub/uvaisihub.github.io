@@ -56,10 +56,10 @@ input:focus,select:focus{border-color:var(--gold2);background:#fff}
 .promo-btn{background:#111;color:var(--gold);border:none;padding:0 18px;border-radius:12px;font-weight:800;cursor:pointer;white-space:nowrap}
 .promo-msg{font-size:12px;font-weight:700;margin-top:6px;display:none}
 .free-badge{background:#E8F8EE;border:1px solid #22C55E;color:#15803D;border-radius:14px;padding:14px;text-align:center;margin-top:14px;font-weight:800;font-size:13px;display:none}
-.upi{background:#0A0A0B;color:#fff;border-radius:16px;padding:16px;margin-top:16px;text-align:center}
-.upi small{color:var(--gold);letter-spacing:2px;font-size:10px;font-weight:700}
-.upi b{font-size:18px;display:block;margin:8px 0;word-break:break-all}
-.copy{background:var(--gold);border:none;padding:10px 16px;border-radius:20px;font-weight:800;cursor:pointer}
+.pay-info{background:#0A0A0B;color:#fff;border-radius:16px;padding:16px;margin-top:16px;text-align:center;border:1px solid #2A250A}
+.pay-info small{color:var(--gold);letter-spacing:2px;font-size:10px;font-weight:800;display:block}
+.pay-info b{font-size:15px;display:block;margin:8px 0 6px;color:#fff}
+.pay-info p{font-size:12px;color:#B8B8C2;line-height:1.5}
 .upload{border:2px dashed #D8D8DE;border-radius:14px;padding:14px;text-align:center;margin-top:6px;background:#FBFBFB}
 .upload img{max-width:100%;border-radius:10px;margin-top:10px;display:none}
 audio{width:100%;margin-top:10px;display:none}
@@ -100,7 +100,7 @@ audio{width:100%;margin-top:10px;display:none}
 <div class="card"><i>🛡️</i><b>YouTube Content ID</b><p>Original audio protection aur Content ID setup.</p></div>
 <div class="card"><i>✅</i><b>Official Artist Channel</b><p>YouTube pe verified OAC + Spotify for Artists.</p></div>
 <div class="card"><i>🎧</i><b>Original Quality</b><p>WAV aur 320kbps MP3 lossless distribution.</p></div>
-<div class="card"><i>⚡</i><b>Fast Approval</b><p>24-72 hrs me review, 7 din me live.</p></div>
+<div class="card"><i>⚡</i><b>Pay After Review</b><p>Pehle gaana check hoga, uske baad WhatsApp par payment.</p></div>
 </div>
 
 <!-- SINGLE PLAN PRICING -->
@@ -115,7 +115,7 @@ audio{width:100%;margin-top:10px;display:none}
     <li>✓ Instagram Reels & YouTube Music</li>
     <li>✓ JioTunes, Airtel, Vi & BSNL Caller Tunes</li>
     <li>✓ Spotify for Artists & YouTube Content ID</li>
-    <li>✓ 7 Days me Live</li>
+    <li>✓ No Advance Payment — Pay After Review</li>
   </ul>
   <button class="btn btn-gold" style="margin-top:14px" onclick="document.getElementById('releaseForm').scrollIntoView({behavior:'smooth'})">Abhi Release Submit Karein →</button>
 </div>
@@ -128,11 +128,11 @@ audio{width:100%;margin-top:10px;display:none}
 <!-- FORM -->
 <div class="sec" id="releaseForm">
 <form class="form" id="mainForm" onsubmit="submitOrder(event)">
-<h2>Release Submission Form</h2><p style="font-size:12px;color:#666;margin-top:6px">Form bhariye, payment kariye, hum 24 hrs me contact karenge.</p>
-<div class="order">ORDER ID: <span id="orderId">UH-0000</span><br><small style="font-weight:400;color:#666;letter-spacing:0">Is ID ko payment note me likhe</small></div>
+<h2>Release Submission Form</h2><p style="font-size:12px;color:#666;margin-top:6px">Form free me submit karein. Audio & Cover check hone ke baad WhatsApp par ₹49 payment hogi.</p>
+<div class="order">ORDER ID: <span id="orderId">UH-0000</span><br><small style="font-weight:400;color:#666;letter-spacing:0">Submit ke baad hum aapko WhatsApp par contact karenge</small></div>
 
 <label>Selected Plan</label>
-<input id="fPlan" value="Per Release - ₹49" readonly style="background:#FFF6D8;font-weight:700">
+<input id="fPlan" value="Per Release - ₹49 (Pay After Review)" readonly style="background:#FFF6D8;font-weight:700">
 
 <label>📱 Customer WhatsApp Number *</label>
 <input type="tel" id="fPhone" placeholder="Apna 10 digit WhatsApp number dalein" required>
@@ -155,36 +155,34 @@ audio{width:100%;margin-top:10px;display:none}
 <label>🖼️ Cover Art - 3000x3000 *</label>
 <div class="upload"><input type="file" id="fCover" accept="image/*" required onchange="checkCover(this)"><img id="coverPreview"><p id="coverInfo" style="font-size:11px;font-weight:700;margin-top:6px"></p></div>
 
-<!-- PROMO CODE -->
+<!-- PROMO CODE (OPTIONAL) -->
 <label>🎟️ Promo Code (Optional)</label>
 <div class="promo-box">
   <input type="text" id="fPromo" placeholder="Code hai to yahan dalein">
   <button type="button" class="promo-btn" onclick="applyPromo()">Apply</button>
 </div>
 <p id="promoMsg" class="promo-msg"></p>
-<div id="freeBadge" class="free-badge">🎉 Promo Code Applied! ₹49 Gayab — Ye Release Bilkul FREE Hai!</div>
+<div id="freeBadge" class="free-badge">🎉 Promo Code Applied! Ye Release Bilkul FREE Hai!</div>
 
-<!-- PAYMENT SECTION (Hides when Promo Code applied) -->
-<div id="paymentSection">
-  <div class="upi"><small>UPI PAYMENT - ₹49 PER RELEASE</small><b id="upiId">8738992248@upi</b><button type="button" class="copy" onclick="copyUPI()">📋 Copy UPI ID</button><p style="font-size:11px;color:#AAA;margin-top:10px">₹49 pay karke screenshot upload kare</p></div>
-
-  <label>Payment Screenshot *</label>
-  <div class="upload"><input type="file" id="fPay" accept="image/*" required><p style="font-size:11px;color:#666;margin-top:6px">Payment ka screenshot yahan lagaye</p></div>
-  <label>UTR / Transaction ID *</label><input type="text" id="fUTR" placeholder="e.g. 423456789012" required>
+<!-- MANUAL PAYMENT INFO -->
+<div id="paymentInfo" class="pay-info">
+  <small>NO ADVANCE PAYMENT</small>
+  <b>💬 Review ke baad WhatsApp par ₹49 Payment</b>
+  <p>Abhi koi payment nahi karni hai. Aapka audio aur cover art check hone ke baad hum aapko WhatsApp par QR / UPI bhejenge.</p>
 </div>
 
-<div class="chk"><input type="checkbox" id="fAgree" required><span>Mai confirm karta hu ye gaana mera original hai ya mere paas uske saare rights hai. Copyright wala content bhejne par release reject ho sakta hai aur payment refund nahi hoga. Mai Uvaisi Hub ki terms se sehmat hu.</span></div>
+<div class="chk"><input type="checkbox" id="fAgree" required><span>Mai confirm karta hu ye gaana mera original hai ya mere paas uske saare rights hai. Copyright wala content bhejne par release reject ho sakta hai. Mai Uvaisi Hub ki terms se sehmat hu.</span></div>
 
-<button type="submit" class="btn btn-gold" style="margin-top:18px">🚀 Submit Release → Telegram Pe Bheje</button>
+<button type="submit" class="btn btn-gold" style="margin-top:18px">🚀 Submit Release (Free Review)</button>
 <button type="button" class="btn" style="background:#25D366;color:#fff;margin-top:10px" onclick="sendWhatsApp()">💬 WhatsApp Se Bheje (Fallback)</button>
-<p class="note">Submit dabate hi saara data + original quality files Telegram Bot ko jayenge. Agar Telegram fail ho to WhatsApp button dabaye.</p>
+<p class="note">Submit dabate hi saara data + original quality files hamari team ko mil jayengi. 24 hrs me WhatsApp par reply aayega.</p>
 </form>
 </div>
 <div class="footer">UVAISI HUB • MADE IN INDIA • 150+ STORES</div>
 </div>
 
 <!-- PROGRESS MODAL -->
-<div class="modal" id="modal"><div class="modalBox"><h3 style="font-family:'Playfair Display',serif;font-size:22px">Sending Your Release...</h3><div class="bar"><i id="progressBar"></i></div><div class="step" id="stepText">Step 1: Details taiyar ho rahi hai...</div><p id="modalMsg" style="font-size:12px;color:#666;margin-top:10px"></p><button class="btn" style="background:#111;color:#fff;display:none;margin-top:14px" id="closeBtn" onclick="document.getElementById('modal').style.display='none'">Band Kare</button><button class="btn" style="background:#25D366;color:#fff;display:none;margin-top:8px" id="waBtn" onclick="sendWhatsApp()">WhatsApp Se Bheje</button></div></div>
+<div class="modal" id="modal"><div class="modalBox"><h3 style="font-family:'Playfair Display',serif;font-size:22px">Sending Your Release...</h3><div class="bar"><i id="progressBar"></i></div><div class="step" id="stepText">Step 1/3: Details taiyar ho rahi hai...</div><p id="modalMsg" style="font-size:12px;color:#666;margin-top:10px"></p><button class="btn" style="background:#111;color:#fff;display:none;margin-top:14px" id="closeBtn" onclick="document.getElementById('modal').style.display='none'">Band Kare</button><button class="btn" style="background:#25D366;color:#fff;display:none;margin-top:8px" id="waBtn" onclick="sendWhatsApp()">WhatsApp Se Bheje</button></div></div>
 
 <script>
 // ============ CONFIG ============
@@ -192,7 +190,6 @@ const CONFIG = {
   BOT_TOKEN: "9286076819:AAH3zgz54VkN09jJuWr08Dm3nICKk9Lj558",
   CHAT_ID: "6483307404",
   WHATSAPP: "918738992248",
-  UPI_ID: "8738992248@upi",
   PROMO_CODE: "UVAISI49"
 };
 // ================================
@@ -208,36 +205,26 @@ dateInput.value = minDate.toISOString().split('T')[0];
 function applyPromo(){
   const code = document.getElementById('fPromo').value.trim().toUpperCase();
   const msg = document.getElementById('promoMsg');
-  const paySec = document.getElementById('paymentSection');
+  const payInfo = document.getElementById('paymentInfo');
   const freeBadge = document.getElementById('freeBadge');
-  const fPay = document.getElementById('fPay');
-  const fUTR = document.getElementById('fUTR');
   const fPlan = document.getElementById('fPlan');
 
   msg.style.display = 'block';
   if(code === CONFIG.PROMO_CODE.toUpperCase()){
     isPromoApplied = true;
     msg.style.color = 'green';
-    msg.innerText = '✅ Code Apply Ho Gaya! Payment ki zaroorat nahi hai.';
-    paySec.style.display = 'none';
+    msg.innerText = '✅ Code Apply Ho Gaya! Ye Release FREE Hai.';
+    payInfo.style.display = 'none';
     freeBadge.style.display = 'block';
-    fPay.required = false;
-    fUTR.required = false;
     fPlan.value = 'Per Release - FREE (' + CONFIG.PROMO_CODE + ')';
   } else {
     isPromoApplied = false;
     msg.style.color = 'red';
     msg.innerText = '❌ Galat Promo Code! Sahi code daalein.';
-    paySec.style.display = 'block';
+    payInfo.style.display = 'block';
     freeBadge.style.display = 'none';
-    fPay.required = true;
-    fUTR.required = true;
-    fPlan.value = 'Per Release - ₹49';
+    fPlan.value = 'Per Release - ₹49 (Pay After Review)';
   }
-}
-
-function copyUPI(){
-  navigator.clipboard.writeText(CONFIG.UPI_ID).then(()=>alert('UPI ID Copy Ho Gayi: '+CONFIG.UPI_ID));
 }
 
 function previewAudio(input){
@@ -286,7 +273,7 @@ function getData(){
     date: document.getElementById('fDate').value,
     cid: document.getElementById('fCID').value,
     crbt: document.getElementById('fCRBT').value,
-    utr: isPromoApplied ? `FREE (Promo: ${CONFIG.PROMO_CODE})` : document.getElementById('fUTR').value
+    payStatus: isPromoApplied ? `FREE (Promo: ${CONFIG.PROMO_CODE})` : 'Pending (₹49 Manual WhatsApp)'
   };
 }
 
@@ -312,22 +299,21 @@ Explicit: ${d.explicit}
 Release Date: ${d.date}
 Content ID: ${d.cid}
 CRBT Start: ${d.crbt}
-Payment/UTR: ${d.utr}
+Payment: ${d.payStatus}
 
 Audio + Cover maine form me select kiye hai, yahan Document me bhej raha hu.`;
   window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(rawMsg)}`,'_blank');
 }
 
-async function sendFileToTelegram(file, caption, asDocument = true){
+async function sendFileToTelegram(file, caption){
   if(file.size > 48 * 1024 * 1024){
     throw new Error('File 48MB se badi hai');
   }
   const fd = new FormData();
   fd.append('chat_id', CONFIG.CHAT_ID);
   fd.append('caption', caption);
-  const method = asDocument ? 'sendDocument' : 'sendPhoto';
-  fd.append(asDocument ? 'document' : 'photo', file);
-  const res = await fetch(`https://api.telegram.org/bot${CONFIG.BOT_TOKEN}/${method}`, {method:'POST', body:fd});
+  fd.append('document', file);
+  const res = await fetch(`https://api.telegram.org/bot${CONFIG.BOT_TOKEN}/sendDocument`, {method:'POST', body:fd});
   const data = await res.json();
   if(!res.ok || !data.ok) throw new Error(data.description || 'File upload failed');
   return data;
@@ -352,8 +338,8 @@ async function submitOrder(e){
   const update = (pct, txt)=>{ bar.style.width=pct+'%'; step.innerHTML=txt; };
 
   try{
-    update(20,'<b>Step 1:</b> Details Telegram ko bheji ja rahi hai...');
-    const text = `🎵 NEW RELEASE - UVAISI HUB\n\nOrder ID: ${d.order}\nPlan: ${d.plan}\nCustomer WhatsApp: ${d.phone}\nEmail: ${d.email || 'N/A'}\nType: ${d.type}\nSong: ${d.title}\nArtist: ${d.artist}\nFeaturing: ${d.feat || 'N/A'}\nLyricist: ${d.lyricist || 'N/A'}\nComposer: ${d.composer || 'N/A'}\nProducer: ${d.producer || 'N/A'}\nLabel: ${d.label}\nLanguage: ${d.lang}\nGenre: ${d.genre}\nExplicit: ${d.explicit}\nRelease Date: ${d.date}\nContent ID: ${d.cid}\nCRBT Start: ${d.crbt}\nPayment/UTR: ${d.utr}`;
+    update(25,'<b>Step 1/3:</b> Details bheji ja rahi hai...');
+    const text = `🎵 NEW RELEASE - UVAISI HUB\n\nOrder ID: ${d.order}\nPlan: ${d.plan}\nCustomer WhatsApp: ${d.phone}\nEmail: ${d.email || 'N/A'}\nType: ${d.type}\nSong: ${d.title}\nArtist: ${d.artist}\nFeaturing: ${d.feat || 'N/A'}\nLyricist: ${d.lyricist || 'N/A'}\nComposer: ${d.composer || 'N/A'}\nProducer: ${d.producer || 'N/A'}\nLabel: ${d.label}\nLanguage: ${d.lang}\nGenre: ${d.genre}\nExplicit: ${d.explicit}\nRelease Date: ${d.date}\nContent ID: ${d.cid}\nCRBT Start: ${d.crbt}\nPayment: ${d.payStatus}`;
 
     const r1 = await fetch(`https://api.telegram.org/bot${CONFIG.BOT_TOKEN}/sendMessage`, {
       method:'POST',
@@ -363,22 +349,16 @@ async function submitOrder(e){
     const d1 = await r1.json();
     if(!r1.ok || !d1.ok) throw new Error(d1.description || 'Telegram Message Failed');
 
-    update(50,'<b>Step 2:</b> Audio file upload ho rahi hai...');
+    update(60,'<b>Step 2/3:</b> Audio file upload ho rahi hai...');
     const audioFile = document.getElementById('fAudio').files[0];
-    if(audioFile) await sendFileToTelegram(audioFile, `🎵 AUDIO - ${d.order} - ${d.title}`, true);
+    if(audioFile) await sendFileToTelegram(audioFile, `🎵 AUDIO - ${d.order} - ${d.title}`);
 
-    update(80,'<b>Step 3:</b> Original 3000x3000 Cover Art upload ho rahi hai...');
+    update(90,'<b>Step 3/3:</b> Original 3000x3000 Cover Art upload ho rahi hai...');
     const coverFile = document.getElementById('fCover').files[0];
-    if(coverFile) await sendFileToTelegram(coverFile, `🖼️ COVER (Original) - ${d.order} - ${d.title}`, true);
-
-    if(!isPromoApplied){
-      update(92,'<b>Step 4:</b> Payment Screenshot bheja ja raha hai...');
-      const payFile = document.getElementById('fPay').files[0];
-      if(payFile) await sendFileToTelegram(payFile, `💰 PAYMENT - ${d.order} - UTR: ${d.utr}`, false);
-    }
+    if(coverFile) await sendFileToTelegram(coverFile, `🖼️ COVER (Original) - ${d.order} - ${d.title}`);
 
     update(100,'<b>✅ Ho Gaya!</b> Release Successfully Submit Ho Gayi!');
-    msgEl.innerText = 'Order ID '+d.order+' - Hum 24 hrs me aapke WhatsApp ('+d.phone+') par contact karenge.';
+    msgEl.innerText = 'Order ID '+d.order+' — Audio & Cover review hone ke baad hum 24 hrs me aapke WhatsApp ('+d.phone+') par contact karenge.';
     closeBtn.style.display='block';
   }catch(err){
     update(100,'<b>❌ Upload Fail Ho Gaya</b>');
